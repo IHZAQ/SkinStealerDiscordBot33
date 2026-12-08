@@ -1,26 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#BFFF00" />
-  <meta property="og:site_name" content="If you see this means the bot is online" />
-  <meta name="keywords" content="skin stealer, discord bot, skin stealer discord bot, ihzaq, skinstealer">
-  <meta property="og:description" content="This is Official Skin Stealer Webpage" />
-  <meta name="description" content="This is Official Skin Stealer Webpage" />
-  <meta property="og:image" content="/icon" />
-  <link rel="icon" href="/icon" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skin Stealer | Minecraft &amp; Roblox Discord Bot</title>
+  <meta name="description" content="Official status and invite page for Skin Stealer, an open-source Discord bot for grabbing, previewing, and converting Minecraft skins, heads, and Roblox avatars." />
+  <meta name="keywords" content="skin stealer, discord bot, skin stealer discord bot, minecraft skin stealer, roblox avatar discord bot, ihzaq, skinstealer" />
   <link rel="canonical" href="https://skinstealer.ihzaq.dev/" />
-  <title>Skin Stealer | Minecraft & Roblox Discord Bot</title>
-  <meta property="og:title" content="Skin Stealer | Minecraft & Roblox Discord Bot" />
+
+  <!-- Bot Icon (Served dynamically by Express /icon route) -->
+  <link rel="icon" href="/icon" />
+  <link rel="apple-touch-icon" href="/icon" />
+  <meta name="apple-mobile-web-app-title" content="Skin Stealer" />
+
+  <!-- Discord / Open Graph Embed Preview -->
+  <meta name="theme-color" content="#BFFF00" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="If you see this means the bot is online" />
+  <meta property="og:url" content="https://skinstealer.ihzaq.dev/" />
+  <meta property="og:title" content="Skin Stealer | Minecraft &amp; Roblox Discord Bot" />
+  <meta property="og:description" content="Official Skin Stealer status dashboard. Grab, preview, and convert Minecraft skins and Roblox avatars straight from Discord." />
+  <meta property="og:image" content="https://skinstealer.ihzaq.dev/icon" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@1hzaq" />
+  <meta name="twitter:title" content="Skin Stealer | Minecraft &amp; Roblox Discord Bot" />
+  <meta name="twitter:description" content="Official Skin Stealer status dashboard. Grab, preview, and convert Minecraft skins and Roblox avatars straight from Discord." />
+  <meta name="twitter:image" content="https://skinstealer.ihzaq.dev/icon" />
+
+  <!-- Google Rich Results Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Skin Stealer",
+    "operatingSystem": "Discord, Web",
+    "applicationCategory": "GameApplication",
+    "url": "https://skinstealer.ihzaq.dev/",
+    "description": "Open-source Minecraft and Roblox utility Discord bot for fetching, previewing, and converting player skins and outfits.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "IHZAQ",
+      "url": "https://ihzaq.dev"
+    }
+  }
+  </script>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@500&display=swap');
 
     body {
       background-color: #121212;
       color: #FFFFFF;
-      font-family: 'Kumbh Sans', sans-serif
+      font-family: 'Kumbh Sans', sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bot-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    header h1 {
+      margin: 0;
     }
 
     .links {
@@ -87,7 +143,6 @@
         hours.textContent = s(hour);
         minutes.textContent = s(minute);
         seconds.textContent = s(second);
-        console.log(second)
       }
       const { data } = await axios.get("/apidata")
       const uptime = data.uptime
@@ -107,7 +162,7 @@
 
 <body>
   <header>
-    <img src="/icon?size=32" alt="Skin Stealer Bot Logo" />
+    <img src="/icon?size=64" alt="Skin Stealer Bot Logo" class="bot-logo" />
     <h1>
       <span style="color: #BFFF00">Skin Stealer</span> Bot are online
     </h1>
