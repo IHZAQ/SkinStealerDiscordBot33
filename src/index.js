@@ -45,7 +45,8 @@ const limiter = rateLimit({
   limit: 100,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
-  ipv6Subnet: 56
+  ipv6Subnet: 56,
+  skip: (req) => req.ip === '127.0.0.1' || req.ip === '::1'
 })
 client.config = fig
 client.app = express()
