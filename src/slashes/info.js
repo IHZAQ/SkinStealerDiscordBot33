@@ -37,7 +37,7 @@ export default {
         { name: 'Bots itself:', value: client.user.toString(), inline: true },
         { name: 'Creator/Founder:', value: `**[IHZAQ](https://ihzaq.dev)** <:Ihzaqstorm33_head:721731760601170000>`, inline: true },
         { name: 'Ping:', value: `**\`${ping}ms\`**`, inline: false },
-        { name: "Memory usage", value: `**\`${ramMb}MB\`**`, inline: true},
+        { name: "Memory usage:", value: `**\`${ramMb}MB\`**`, inline: true},
         { name: 'Uptime:', value: `**\`${uptime}\`**`, inline: true },
         { name: 'Server count:', value: `**\`${serverCount} servers\`**` },
         { name: "User count:", value:`**\`${userCount} users\`**`},
