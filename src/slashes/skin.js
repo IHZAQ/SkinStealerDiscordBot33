@@ -205,14 +205,16 @@ export default {
     await interaction.deferUpdate();
     const { norme, colors } = client.config;
     const [, userid, uuid] = interaction.customId.split('-');
+    const embedData = interaction.message.embeds[1];
+    const isJava = embedData.author?.name.includes('Java');
 
     if (interaction.user.id !== userid) {
-      return await interaction.reply({
+      return await interaction.followUp({
         embeds: [
           new EmbedBuilder()
             .setTitle('This is not your skin menu')
             .setDescription(
-              `Create your own using </skin:${client.slashId.get('skin')}>`
+              `Create your own using </skin ${isJava ? 'java' : 'bedrock'}:${client.slashId.get('skin')}>`
             )
             .setColor(colors.error)
             .setFooter({ text: norme.footer }),
@@ -221,8 +223,8 @@ export default {
       });
     }
 
-    const embed = EmbedBuilder.from(interaction.message.embeds[1]);
-    let url = interaction.message.embeds[1]?.image?.url || '';
+    const embed = EmbedBuilder.from(embedData);
+    let url = embedData?.image?.url || '';
     const [menu, part, direction] = interaction.values[0].split('_');
 
     if (menu === 'skin') {
